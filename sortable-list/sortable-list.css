@@ -1,0 +1,19 @@
+/* Change these (or set them on any parent) to match your app. */
+.sp-sort{--_bg:var(--sp-bg,#fff);--_ink:var(--sp-ink,#1c1b19);--_soft:var(--sp-soft,#6b665e);--_line:var(--sp-line,rgba(28,27,25,.14));--_accent:var(--sp-accent,#2453b8);--_danger:var(--sp-danger,#b3261e);--_radius:var(--sp-radius,10px);color:var(--_ink);min-width:0}
+.sp-sort ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;position:relative}
+.sp-sort li{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px 0 4px;background:var(--_bg);border:1px solid var(--_line);border-radius:var(--_radius);position:relative;min-width:0}
+.sp-sort ol[data-dragging] li{transition:transform .16s cubic-bezier(.2,.8,.2,1);user-select:none}
+.sp-sort ol[data-dragging] li[data-active]{transition:none}
+.sp-sort li[data-active]{z-index:2;border-color:var(--_accent);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.sp-sort-handle{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:calc(var(--_radius) - 4px);background:transparent;color:var(--_soft);cursor:grab;touch-action:none;-webkit-touch-callout:none}
+.sp-sort-handle:hover{background:color-mix(in srgb,var(--_ink) 6%,transparent)}
+.sp-sort-handle:active{cursor:grabbing}
+.sp-sort-handle[aria-pressed=true]{background:var(--_accent);color:#fff}
+.sp-sort-handle:focus-visible{outline:2px solid var(--_accent);outline-offset:1px}
+.sp-sort-handle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.sp-sort-body{flex:1;min-width:0;overflow-wrap:anywhere;padding:10px 0}
+.sp-sort-pos{font-size:.8125em;color:var(--_soft);font-variant-numeric:tabular-nums}
+.sp-sort-status{margin:8px 0 0;min-height:1.4em;font-size:.8125em;color:var(--_soft)}
+.sp-sort-status[data-error]{color:var(--_danger)}
+.sp-sort .sp-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.sp-sort *{transition:none!important}}

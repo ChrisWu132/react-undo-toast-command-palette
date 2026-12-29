@@ -1,0 +1,14 @@
+SOLID PARTS LICENSE
+
+Copyright (c) 2026 Anvol, Inc.
+
+You may use these components, changed or not, in any number of products that you make for yourself or for clients. You may sell those products. No credit is needed.
+You may not sell or give away the components themselves, or a changed version of them, as a template, a component library, a component kit or a similar product.
+undo-toast, command-palette, inline-edit and sortable-list are free: anyone may use them in a product under the same terms.
+
+The software is provided "as is", without warranty of any kind. Anvol, Inc. is not liable for any claim or damage that comes from using it. You are responsible for your product, its server, the data it keeps and the bookings it takes.
+
+WHAT COMES FROM OTHERS
+No code from others is in these files. They load these packages from npm when you install them:
+- @tus/server, @tus/file-store (upload server): MIT.
+- For the tests only: esbuild (MIT), @playwright/test and @electric-sql/pglite (Apache-2.0).

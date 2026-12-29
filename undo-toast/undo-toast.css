@@ -1,0 +1,15 @@
+/* Change these (or set them on any parent) to match your app. The toast is dark on purpose. */
+.sp-toasts{--_bg:var(--sp-toast-bg,#23211d);--_ink:var(--sp-toast-ink,#f6f3ec);--_accent:var(--sp-toast-accent,#f2c14e);--_radius:var(--sp-radius,10px);position:fixed;z-index:1000;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px}
+.sp-toast{position:relative;display:flex;align-items:center;gap:4px;min-height:52px;padding:6px 6px 6px 16px;overflow:hidden;background:var(--_bg);color:var(--_ink);border-radius:var(--_radius);box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:.9375rem;animation:sp-toast-in .24s cubic-bezier(.2,.8,.2,1)}
+.sp-toast[data-failed]{background:var(--sp-danger,#8c2a20)}
+.sp-toast-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.sp-toast button{min-width:40px;min-height:40px;border:0;border-radius:calc(var(--_radius) - 4px);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.sp-toast button:hover{background:rgba(255,255,255,.12)}
+.sp-toast button:focus-visible{outline:2px solid var(--_accent);outline-offset:-2px}
+.sp-toast .sp-toast-undo{color:var(--_accent);font-weight:600;padding:0 12px}
+.sp-toast i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--_accent);transform-origin:left;animation:sp-toast-time linear forwards}
+.sp-toasts[data-held] .sp-toast i{animation-play-state:paused}
+.sp-toasts .sp-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes sp-toast-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes sp-toast-time{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.sp-toast{animation:none}.sp-toast i{display:none}}
